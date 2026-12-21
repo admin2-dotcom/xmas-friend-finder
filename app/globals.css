@@ -62,126 +62,13 @@ label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; fon
   box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
 }
 
-/* ---------------- Reveal page ---------------- */
-.reveal-bg {
-  min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
-  background: radial-gradient(circle at 50% 0%, #2a5db0 0%, #12306b 50%, #070f2b 100%);
-  position: relative; overflow: hidden;
-}
-.reveal-card { border-color: #9fd3ff; box-shadow: 0 0 30px rgba(120,190,255,.45), 0 8px 24px rgba(0,0,0,.3); }
-.reveal-card h1 { color: #12306b; }
-
-/* Night sky decorations */
-.sky { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.stars {
-  position: absolute; inset: 0;
-  background-image:
-    radial-gradient(2px 2px at 10% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 25% 60%, #cfe8ff, transparent),
-    radial-gradient(2px 2px at 40% 15%, #fff, transparent), radial-gradient(1.5px 1.5px at 55% 45%, #fff, transparent),
-    radial-gradient(2px 2px at 70% 25%, #cfe8ff, transparent), radial-gradient(1.5px 1.5px at 85% 55%, #fff, transparent),
-    radial-gradient(2px 2px at 92% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 5% 75%, #fff, transparent),
-    radial-gradient(2px 2px at 63% 80%, #cfe8ff, transparent), radial-gradient(1.5px 1.5px at 33% 90%, #fff, transparent);
-  animation: starTwinkle 3s ease-in-out infinite alternate;
-}
-@keyframes starTwinkle { from { opacity: .45; } to { opacity: 1; } }
-.moon {
-  position: absolute; top: 9%; right: 9%; width: 56px; height: 56px; border-radius: 50%;
-  background: #fffbe6; box-shadow: 0 0 40px 10px rgba(255,251,230,.35);
-}
-.sleigh {
-  position: absolute; top: 14%; left: 0; display: flex; align-items: center; font-size: 2.2rem;
-  white-space: nowrap; animation: fly 16s linear infinite; filter: drop-shadow(0 0 8px rgba(255,255,255,.4));
-}
-.sleigh .deer { font-size: 1.6rem; transform: scaleX(-1); letter-spacing: -.3rem; }
-.sleigh .rig { margin-left: .2rem; transform: scaleX(-1); }
-.sleigh .santa { font-size: 1.6rem; margin-left: -2.4rem; margin-top: -1.1rem; }
-.sleigh .gifts { font-size: 1.2rem; margin-left: -.8rem; margin-top: -.4rem; }
-@keyframes fly {
-  0% { transform: translate(-260px, 30px) rotate(6deg); }
-  50% { transform: translate(50vw, -10px) rotate(-3deg); }
-  100% { transform: translate(110vw, 30px) rotate(6deg); }
-}
-.hills { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; }
-.hill { position: absolute; bottom: -30px; background: #eaf4ff; border-radius: 50%; }
-.hill.h1 { left: -10%; width: 70%; height: 90px; }
-.hill.h2 { right: -10%; width: 65%; height: 75px; background: #d6e9fb; }
-.tree { position: absolute; bottom: 38px; font-size: 2rem; }
-.tree.t1 { left: 6%; } .tree.t2 { left: 14%; font-size: 1.5rem; } .tree.t3 { right: 8%; font-size: 2.2rem; }
-
-@media (prefers-reduced-motion: reduce) {
-  .sleigh, .stars, .lights span, .snow span { animation: none; }
-  .sleigh { left: 20%; }
-}
-.reveal-card {
-  position: relative; z-index: 2; width: 100%; max-width: 420px; text-align: center;
-  border: 3px solid #9fd3ff; padding: 2rem 1.5rem;
-}
-.reveal-card h1 { color: #12306b; font-size: 1.7rem; }
+/* ---------------- Shared brand bits (reveal + admin) ---------------- */
 .brand-logo { display: block; margin: 0 auto .6rem; max-height: 64px; max-width: 70%; width: auto; object-fit: contain; }
 .brand-logo-sm { height: 32px; width: auto; vertical-align: middle; margin-right: .4rem; }
 .big-emoji { font-size: 3.2rem; line-height: 1; margin-bottom: .5rem; }
-.reveal-card form { margin-top: 1.2rem; }
-.reveal-card input { text-align: center; font-size: 1.05rem; }
-.hello { font-weight: 700; color: var(--green-dark); margin: 0 0 1rem; }
-.mute {
-  position: absolute; top: .8rem; right: .8rem; background: #fff3d1; border: 0;
-  border-radius: 999px; width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer;
-}
 
-.snow { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.snow span {
-  position: absolute; top: -30px; color: #fff; opacity: .85;
-  animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite;
-}
-@keyframes fall {
-  to { transform: translate(var(--drift), 110vh) rotate(360deg); }
-}
-
-.lights { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; z-index: 1; }
-.lights span {
-  width: 14px; height: 20px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; margin-top: 8px;
-  animation: twinkle 1.2s infinite alternate;
-}
-.lights span:nth-child(4n+1) { background: #ff4d6d; color: #ff4d6d; }
-.lights span:nth-child(4n+2) { background: var(--gold); color: var(--gold); }
-.lights span:nth-child(4n+3) { background: #4cc9f0; color: #4cc9f0; }
-.lights span:nth-child(4n+4) { background: #80ed99; color: #80ed99; }
-@keyframes twinkle { from { opacity: .35; } to { opacity: 1; box-shadow: 0 0 14px currentColor; } }
-
-/* Gift box */
-.gift { position: relative; width: 150px; height: 150px; margin: .5rem auto 1rem; }
-.gift .box {
-  position: absolute; bottom: 0; left: 10px; width: 130px; height: 100px; border-radius: 6px;
-  background: linear-gradient(90deg, transparent 56px, var(--gold) 56px, var(--gold) 74px, transparent 74px), var(--green);
-}
-.gift .lid {
-  position: absolute; top: 28px; left: 0; width: 150px; height: 30px; border-radius: 6px; z-index: 2;
-  background: linear-gradient(90deg, transparent 66px, var(--gold) 66px, var(--gold) 84px, transparent 84px), var(--red);
-}
-.gift .bow { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 60px; height: 30px; }
-.gift .bow::before, .gift .bow::after {
-  content: ""; position: absolute; bottom: 0; width: 28px; height: 28px; border: 6px solid var(--gold); border-radius: 50% 50% 0 50%;
-}
-.gift .bow::before { left: 0; transform: rotate(-20deg); }
-.gift .bow::after { right: 0; transform: scaleX(-1) rotate(-20deg); }
-.gift.opening { animation: shake .45s ease-in-out infinite; }
-.gift.revealed .lid { animation: lidOff .8s forwards cubic-bezier(.3,1.4,.6,1); }
-.gift.revealed { height: 110px; transition: height .6s; }
-.gift.revealed .box { animation: settle .6s; }
-@keyframes shake {
-  0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg) translateY(-4px); } 75% { transform: rotate(8deg) translateY(-4px); }
-}
-@keyframes lidOff { to { transform: translate(90px, -120px) rotate(40deg); opacity: 0; } }
-@keyframes settle { 0% { transform: scaleY(.9); } 60% { transform: scaleY(1.05); } 100% { transform: scaleY(1); } }
-
-.friend { background: #fff8e1; border: 2px dashed var(--gold); border-radius: 14px; padding: 1rem; margin-bottom: .8rem; }
-.friend p { margin: 0; }
-.friend h2 { font-size: 2rem; color: var(--red); margin: .25rem 0; }
-.friend .dept { font-weight: 700; color: var(--green-dark); }
-.pop { animation: pop .6s cubic-bezier(.3,1.6,.5,1) both; }
-@keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
-.confetti { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+/* Confetti (positioned in reveal.css) */
+.confetti { pointer-events: none; }
 .confetti i {
   position: absolute; border-radius: 2px;
   animation: burst ease-out forwards;
@@ -229,5 +116,4 @@ tr.bad td { background: #fff0f0; }
 
 @media (prefers-reduced-motion: reduce) {
   .snow, .confetti { display: none; }
-  .gift, .gift * { animation: none !important; }
 }
