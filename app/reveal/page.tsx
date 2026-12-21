@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Snow from "@/components/Snow";
+import SantaSleigh from "@/components/SantaSleigh";
 import Confetti from "@/components/Confetti";
 import { JinglePlayer } from "@/lib/jingle";
 
@@ -60,7 +61,8 @@ export default function RevealPage() {
 
   return (
     <main className="reveal-bg">
-      <Snow />
+      <SantaSleigh />
+      <Snow count={70} />
       <div className="lights" aria-hidden>
         {Array.from({ length: 14 }).map((_, i) => <span key={i} style={{ animationDelay: `${i * 0.15}s` }} />)}
       </div>
