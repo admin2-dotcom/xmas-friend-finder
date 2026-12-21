@@ -275,7 +275,7 @@ export default function Dashboard({ baseUrl }: { baseUrl: string }) {
   return (
     <main className="admin-bg">
       <header className="admin-header">
-        <h1>🎄 Xmas Friend Finder <span className="muted">Admin</span></h1>
+        <h1><img src="/logo.avif" alt="Go Kite Tours" className="brand-logo-sm" /> 🎄 Xmas Friend Finder <span className="muted">Admin</span></h1>
         <button className="btn btn-ghost" onClick={logout}>Log out</button>
       </header>
 

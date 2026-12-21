@@ -68,6 +68,7 @@ export default function RevealPage() {
       <section className="card reveal-card">
         {phase === "form" || phase === "loading" ? (
           <>
+            <img src="/logo.avif" alt="Go Kite Tours" className="brand-logo" />
             <div className="big-emoji">🎅</div>
             <h1>Xmas Friend Finder</h1>
             <p className="muted">Enter your personal email to find out who your Christmas friend is!</p>

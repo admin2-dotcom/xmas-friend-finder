@@ -28,6 +28,7 @@ export default function AdminLogin() {
   return (
     <main className="admin-bg center">
       <form className="card login" onSubmit={submit}>
+        <img src="/logo.avif" alt="Go Kite Tours" className="brand-logo" />
         <div className="big-emoji">🎄</div>
         <h1>Admin login</h1>
         <label>Username<input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" /></label>

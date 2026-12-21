@@ -73,6 +73,8 @@ label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; fon
   border: 3px solid var(--gold); padding: 2rem 1.5rem;
 }
 .reveal-card h1 { color: var(--red-dark); font-size: 1.7rem; }
+.brand-logo { display: block; margin: 0 auto .6rem; max-height: 64px; max-width: 70%; width: auto; object-fit: contain; }
+.brand-logo-sm { height: 32px; width: auto; vertical-align: middle; margin-right: .4rem; }
 .big-emoji { font-size: 3.2rem; line-height: 1; margin-bottom: .5rem; }
 .reveal-card form { margin-top: 1.2rem; }
 .reveal-card input { text-align: center; font-size: 1.05rem; }
