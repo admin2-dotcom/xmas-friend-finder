@@ -30,9 +30,21 @@ export class JinglePlayer {
   private noise: AudioBuffer | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private muted = false;
+  private file: HTMLAudioElement | null = null;
+  private fileOk = false;
 
   /** Call inside a click handler so browsers allow audio. */
   unlock() {
+    if (!this.file) {
+      // Optional custom song: drop a file at public/reveal-song.mp3
+      const a = new Audio("/reveal-song.mp3");
+      a.preload = "auto";
+      a.addEventListener("canplay", () => (this.fileOk = true));
+      a.addEventListener("error", () => (this.fileOk = false));
+      this.file = a;
+      // Play+pause inside the click so mobile browsers allow later playback.
+      a.play().then(() => a.pause()).catch(() => {});
+    }
     if (!this.ctx) {
       const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       this.ctx = new Ctx();
@@ -49,6 +61,7 @@ export class JinglePlayer {
 
   setMuted(m: boolean) {
     this.muted = m;
+    if (this.file) this.file.muted = m;
     if (this.master && this.ctx) {
       this.master.gain.setTargetAtTime(m ? 0 : 0.35, this.ctx.currentTime, 0.05);
     }
@@ -89,6 +102,12 @@ export class JinglePlayer {
 
   /** Plays the tune; loops `loops` times. */
   play(loops = 2) {
+    if (this.file && this.fileOk) {
+      this.file.currentTime = 0;
+      this.file.muted = this.muted;
+      void this.file.play().catch(() => {});
+      return;
+    }
     if (!this.ctx) return;
     this.stop();
     let t = this.ctx.currentTime + 0.1;
@@ -105,6 +124,7 @@ export class JinglePlayer {
   }
 
   stop() {
+    if (this.file) this.file.pause();
     if (this.timer) clearTimeout(this.timer);
     if (this.ctx && this.master) {
       // Swap in a fresh master so already-scheduled notes go silent.

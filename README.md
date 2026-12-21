@@ -88,7 +88,7 @@ Everyone is placed in one big circle: A → B → C → … → back to A. With 
 
 - **Privacy:** anyone who knows a colleague's personal email could look up that colleague's friend. Lookups are rate-limited to 10 per minute per device to stop guessing. Staff only ever see their friend's name and department, never phone numbers or emails.
 - **Free plan limits:** Vercel's free Hobby plan is meant for non-commercial use; a one-off internal event is the typical use. Supabase pauses free projects after about a week with no activity. If that happens after the event, open the Supabase dashboard and click **Restore**.
-- **Music:** *Jingle Bells* (1857) is public domain. The tune is generated in the browser, so there are no audio files. Phones only play sound after a tap, which is why it starts when the employee presses **Reveal**.
+- **Music:** The reveal plays `public/reveal-song.mp3` (Carol of the Bells). Make sure you are licensed to play it publicly. Delete that file to fall back to a built-in *Jingle Bells* (public domain, generated in the browser). Phones only play sound after a tap, which is why it starts when the employee presses **Reveal**.
 
 ## Run on your own computer (optional)
 
